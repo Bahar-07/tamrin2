@@ -6,6 +6,8 @@ using namespace std;
 int main()
 {
     int z ;
+    int a=0;
+    int s=0;
     player player1("");
     player player2("");
     srand(time(NULL));
@@ -24,13 +26,17 @@ int main()
     {
         if(z == 0)
         {
+
+            a++;
             z = 1;
+            player1.game(a , s);
             
         }
         if(z == 1)
         {
+            s++;
             z = 0;
-
+            player2.game(a , s);
         }
     }
 }

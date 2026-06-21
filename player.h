@@ -18,6 +18,11 @@ class player
     player(std::string);
     void choosehero();
     std::string get_name();
+    void game(int , int);
+    void round1();
+    void round2();
+    void round3();
+    void round4();
 
 };
 #endif
