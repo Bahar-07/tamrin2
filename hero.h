@@ -1,17 +1,33 @@
 #ifndef HERO_H
 #define HERO_H
-#include "player.h"
-
-class hero:public player
+#include<iostream>
+//#include "player.h"
+struct type
 {
-   
+    public:
+        int name;
+        int hp;
+        int nemidoonam;
+        bool alive;
+};
+class player;
+class hero
+{
     protected:
         
-        int hp;
-        bool alive;
+        int energy;
+        std::string ability;
+        type heroo[3];
+        int nemidoonam2;
     public:
-    
-        
-        
+        std::string get_hero(int);
+        void doctor_white(int, player&);
+        void Taha_koochike(int, player&);
+        void Dani_golang(int, player&);
+        void Amin_imeni(int, player&);
+        void Taha_bozorge(int, player&);
+        int firsthp(int);
+        void a();
+        int counter(int , int);
 };
 #endif
