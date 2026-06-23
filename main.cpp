@@ -46,7 +46,7 @@ int main()
         for(int i = 1 ; i <= 15 ; i++)
         {
             player1.round1(i ,s , player2);
-            s = s++;
+            s++;
             player2.round1(i , s, player1);
         
         }
@@ -56,7 +56,7 @@ int main()
         for(int i = 1 ; i <= 15 ; i++)
         {
             player2.round1(i , s , player1);
-            s = s++;
+            s++;
             player1.round1(i , s ,player2);
         }
     }

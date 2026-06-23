@@ -101,11 +101,13 @@ void player::which_hero(int h , player & enemy)
 void player::round1(int i ,int s , player & enemy)
 {
     int h;
-    cout << username << " Turn" << endl << "Energy : " << show_energy(i , s) << endl << "choose hero : 1. " << get_hero(heroo[0].name) << " , 2. " << get_hero(heroo[1].name) << " , 3. " << get_hero(heroo[2].name)  << endl;
-    cin >> h;
+    
     energy = show_energy(i , s);
-    //while(energy >= 0 )
-   // {
+    while(energy >= 0 )
+    {
+        cout << username << " Turn" << endl << "Energy : " << show_energy(i , s) << endl << "choose hero : 1. " << get_hero(heroo[0].name) << " , 2. " << get_hero(heroo[1].name) << " , 3. " << get_hero(heroo[2].name)  << endl;
+        cin >> h;
         which_hero(h , enemy);
-    //}
+    }
+    nemidoonam2++ ;
 }

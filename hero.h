@@ -8,6 +8,7 @@ struct type
         int name;
         int hp;
         int nemidoonam;
+        int nemidoonam1;
         bool alive;
 };
 class player;
