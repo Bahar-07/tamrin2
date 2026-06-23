@@ -10,12 +10,13 @@ class player:public hero
     
     std::string username;
     public:
-    player(std::string);
+    player();
     void choosehero();
     std::string get_name();
     int show_energy(int , int);
-    void round1(int , int , player&);
+    void game(int , int , player&);
     void which_hero(int , player &);
+    bool b(player &);
 
 };
 #endif

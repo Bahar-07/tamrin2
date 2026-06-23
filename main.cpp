@@ -8,8 +8,8 @@ int main()
     int z ;
     int a=0;
     int s=0;
-    player player1("");
-    player player2("");
+    player player1;
+    player player2;
     player1.a();
     player2.a();
     srand(time(NULL));
@@ -24,30 +24,16 @@ int main()
         z = 1;
         cout << player2.get_name() << " sould start the game!!!" << endl;
     }
-   /* for(int i = 0 ; i < 15 ; i++)
-    {
-        if(z == 0)
-        {
-            a++;
-            z = 1;
-            player1.round1(a , s , player2);
-            
-        }
-        if(z == 1)
-        {
-            s++;
-            z = 0;
-            player2.round1(a , s , player1);
-        }
-    }*/
    
     if(z == 0)
     {
         for(int i = 1 ; i <= 15 ; i++)
         {
-            player1.round1(i ,s , player2);
+            player1.b(player2);
+            player1.game(i ,s , player2);
             s++;
-            player2.round1(i , s, player1);
+            player2.b(player1);
+            player2.game(i , s, player1);
         
         }
     }
@@ -55,9 +41,11 @@ int main()
     {
         for(int i = 1 ; i <= 15 ; i++)
         {
-            player2.round1(i , s , player1);
+            player2.b(player1);
+            player2.game(i , s , player1);
             s++;
-            player1.round1(i , s ,player2);
+            player1.b(player2);
+            player1.game(i , s ,player2);
         }
     }
 }

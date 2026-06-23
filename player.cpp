@@ -2,8 +2,9 @@
 #include "player.h"
 using namespace std;
 
-player::player(string n)
+player::player()
 {
+    int n;
     cout << "Enter your name : ";
     cin >> n;
     username = n;
@@ -24,6 +25,18 @@ string player::get_name()
 {
     return username;
 }
+bool player::b(player & enemy)
+{
+    if(heroo[0].alive && heroo[1].alive && heroo[2].alive)
+    {
+       
+    }
+    else
+    {
+        cout << enemy.username << " win!!!" << endl; 
+        return 0;
+    }
+}
 int player::show_energy(int i ,int s)
 {
     if(i == 1 && s ==0)
@@ -42,34 +55,6 @@ int player::show_energy(int i ,int s)
     {
         return 10;
     }
-   /* if((a== 1 && s==0) || (a== 0 && s==1))
-    {
-        return 5;
-    }
-    if((a== 2 && s==1) || (a== 1 && s==2))
-    {
-        return 8;
-    }
-    if((a== 3 && s==2) || (a== 2 && s==3))
-    {
-        return 9;
-    }
-    if((a== 4 && s==3) || (a== 3 && s==4))
-    {
-        return 10;
-    }
-    if(a== 1 && s==1)
-    {
-        return 8;
-    }
-    if(a== 2 && s==2)
-    {
-        return 9;
-    }
-    if(a== 3 && s==3)
-    {
-        return 10;
-    }*/
 }
 
 void player::which_hero(int h , player & enemy)
@@ -98,7 +83,7 @@ void player::which_hero(int h , player & enemy)
     if(hero == "Taha bozorge")
         Taha_bozorge(h ,enemy);
 }
-void player::round1(int i ,int s , player & enemy)
+void player::game(int i ,int s , player & enemy)
 {
     int h;
     

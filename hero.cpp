@@ -1,3 +1,6 @@
+
+//این تمرین رو نصفه زدم(قابلیت های دنی گولنگ و امین ایمنی زده نشدند)
+
 #include<iostream>
 #include "hero.h"
 #include "player.h"
@@ -37,6 +40,10 @@ int hero::firsthp(int x)
 }
 void hero::a()
 {
+    nemidoonam2 = 0;
+    heroo[0].alive = true;
+    heroo[1].alive = true;
+    heroo[2].alive = true;
     switch (heroo[0].name)
     {
     case 1:
@@ -91,10 +98,7 @@ void hero::a()
         heroo[2].hp = 500;
         break;
     }
-    nemidoonam2 = 0;
-    heroo[0].alive = true;
-    heroo[1].alive = true;
-    heroo[2].alive = true;
+    
 } 
 void hero::doctor_white(int h , player & enemy)
 {
@@ -522,6 +526,8 @@ void hero::Taha_koochike(int h ,player & enemy)
         }
         if(g == 3 && nemidoonam2 >=3)
         {
+            ability = "gharantine";
+            energy = energy - 4;
             cout << "hame dar jaye khod .... in mantaghe aloodeh ast ..." << endl;
             if(heroo[0].hp >= heroo[1].hp)
             {
@@ -597,7 +603,114 @@ void hero::Amin_imeni(int , player & enemy)
 {
 
 }
-void hero::Taha_bozorge(int , player & enemy)
+void hero::Taha_bozorge(int h, player & enemy)
 {
-
+    h--;
+    if(heroo[h].hp <= 0)
+    {
+        heroo[h].alive = false;
+    }
+    else
+    {
+        heroo[h].alive = true;
+    }
+    if(heroo[h].alive)
+    {
+        if (heroo[h].nemidoonam1 == 10000 || heroo[h].nemidoonam1 == 10001)
+        {
+            cout << get_hero(heroo[h].name) << " 40 vahed darman shod" << endl;
+            if(heroo[h].hp <= firsthp(heroo[h].name)-40)
+            {
+                heroo[h].hp= heroo[h].hp + 40;
+            }
+            else
+            {
+                heroo[h].hp= firsthp(heroo[h].name);
+            }
+            heroo[h].nemidoonam1 = heroo[h].nemidoonam1 + 1;
+        }
+         int g;
+        int k;
+        
+        cout << "choose ability : 1. ragbar  2. xray ";
+        if(nemidoonam2 >= 4)
+        {
+            cout << " 3. entegham baradar(special power)" << endl;
+        }
+        else
+        {
+            cout << endl;
+        }
+        cin >> g;
+        if(g == 1)
+        {
+            ability = "ragbar";
+            energy = energy - 3;
+            if(heroo[h].nemidoonam == 10000 || heroo[h].nemidoonam == 10001)
+            {
+                enemy.heroo[0].hp = enemy.heroo[0].hp - 36;
+    
+                enemy.heroo[1].hp = enemy.heroo[1].hp - 36;
+                
+                enemy.heroo[2].hp = enemy.heroo[2].hp - 36;
+                cout << "hamle ba movafaghiat anjam shod!" << endl;
+                heroo[h].nemidoonam =heroo[h].nemidoonam + 1;
+            }
+            else
+            {
+                
+                enemy.heroo[0].hp = enemy.heroo[0].hp - 30;
+                
+                enemy.heroo[1].hp = enemy.heroo[1].hp - 30;
+                
+                enemy.heroo[2].hp = enemy.heroo[2].hp - 30;
+                cout << "hamle ba movafaghiat anjam shod!" << endl;
+                   
+            }
+        }
+        if(g == 2)
+        {
+            ability = "xray";
+            energy = energy - 4;
+            cout << "be ki mikhahi hamle koni? 1. " << get_hero(enemy.heroo[0].name) << " , 2. " << get_hero(enemy.heroo[1].name) << " , 3. " << get_hero(enemy.heroo[2].name) <<  endl;
+            cin >> k;
+            if(heroo[h].nemidoonam == 10000 || heroo[h].nemidoonam == 10001)
+            {
+                switch(k)
+                {
+                    case 1:
+                    enemy.heroo[0].hp = enemy.heroo[0].hp - 108;
+                    cout << "hamle ba movafaghiat anjam shod!" << endl;
+                    break;
+                    case 2:
+                    enemy.heroo[1].hp = enemy.heroo[1].hp - 108;
+                    cout << "hamle ba movafaghiat anjam shod!" << endl;
+                    break;
+                    case 3:
+                    enemy.heroo[2].hp = enemy.heroo[2].hp - 108;
+                    cout << "hamle ba movafaghiat anjam shod!" << endl;
+                    break;
+                }
+                heroo[h].nemidoonam =heroo[h].nemidoonam + 1;
+            }
+            else
+            {
+                switch(k)
+                {
+                    case 1:
+                    enemy.heroo[0].hp = enemy.heroo[0].hp - 90;
+                    cout << "hamle ba movafaghiat anjam shod!" << endl;
+                    break;
+                    case 2:
+                    enemy.heroo[1].hp = enemy.heroo[1].hp - 90;
+                    cout << "hamle ba movafaghiat anjam shod!" << endl;
+                    break;
+                    case 3:
+                    enemy.heroo[2].hp = enemy.heroo[2].hp - 90;
+                    cout << "hamle ba movafaghiat anjam shod!" << endl;
+                    break;
+                }
+            }
+        }
+    }
 }
